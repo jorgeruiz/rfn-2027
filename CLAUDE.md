@@ -1,6 +1,6 @@
 # RFN 2027 - Respaldo Fiscal de Negocios
 
-**Stack:** Next.js 16 + Tailwind v4 + GSAP + Lenis + Vercel
+**Stack:** Next.js 16 + Tailwind v4 + Vercel
 **Raíz del proyecto:** este directorio
 **Repo:** https://github.com/jorgeruiz/rfn-2027.git
 
@@ -8,10 +8,9 @@
 
 ## Fuentes de verdad del diseño
 
-1. **`tokens.css`** - variables CSS canónicas (color, type scale, radius, layout, motion). Estos valores son los UNICOS permitidos.
-2. **`DESIGN.md`** - prohibiciones, tokens documentados, tipografía, densidad, motion budget, accesibilidad.
-3. **`reference/`** - prototipo HTML aprobado y capturas. Referencia para composición y efectos.
-4. **`reference/efectos.css`** - documentación de los efectos de firma y colores decorativos permitidos.
+1. **`reference/`** - prototipo aprobado. Manda en composición, textos, colores, tamaños y animaciones.
+2. **`DESIGN.md`** - documenta el prototipo.
+3. **`tokens.css`** - único lugar donde se definen los tokens. No repetirlos en `globals.css`.
 
 ---
 
@@ -21,10 +20,8 @@
 - Toda página nueva se registra en `docs/site-map.md` antes de cerrar.
 - Toda sesión de cambios agrega entrada a `docs/site-state.md`.
 - No dejar placeholders `[...]` ni bloques de instrucciones `>` en los docs.
-- Las fuentes se cargan con `next/font/google` (Outfit + JetBrains Mono). No usar `<link>` a Google Fonts.
-- Animaciones usan GSAP + ScrollTrigger + Lenis. No instalar framer-motion.
-- Componentes de motion reutilizables están en `src/components/motion/` y documentados en `docs/motion-catalogo.md`.
-- Solo animar `opacity` y `transform` (excepciones del prototipo documentadas en `verify-design.sh`).
+- Las fuentes se cargan con `next/font/google` (Outfit). No usar `<link>` a Google Fonts.
+- Efectos: `src/components/efectos/Escena.tsx` (scroll y cursor) y `src/app/globals.css`. No agregar librerías de animación.
 - Respetar `prefers-reduced-motion` en todos los componentes interactivos.
 
 ---

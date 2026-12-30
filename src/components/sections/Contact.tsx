@@ -1,86 +1,66 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
-import { prefersReducedMotion } from '@/components/motion/motion-utils'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import type React from 'react'
+import { useState } from 'react'
 
-gsap.registerPlugin(ScrollTrigger)
+interface Props {
+  titulo: string
+  texto: string
+  boton: string
+  /** El primero es el que aparece elegido */
+  motivos: string[]
+  /** Version del inicio: titulo mas grande */
+  principal?: boolean
+}
 
-export function Contact() {
-  const [submitted, setSubmitted] = useState(false)
-  const [clipP, setClipP] = useState(1)
-  const sectionRef = useRef<HTMLElement>(null)
-  const reduced = prefersReducedMotion()
+export function Contact({ titulo, texto, boton, motivos, principal = false }: Props) {
+  const [enviado, setEnviado] = useState(false)
+  const pendiente = !enviado
+  const fondoAnillos = principal ? '-88%' : '-135%'
+  const tamanoTitulo = principal ? 'clamp(44px, 6.4vw, 92px)' : 'clamp(42px, 5.6vw, 78px)'
 
-  useEffect(() => {
-    if (reduced || !sectionRef.current) return
-
-    const st = ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: () => {
-        if (!sectionRef.current) return
-        const vh = window.innerHeight
-        const rect = sectionRef.current.getBoundingClientRect()
-        const p = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 1.1)))
-        setClipP(p)
-      },
-    })
-
-    return () => st.kill()
-  }, [reduced])
-
-  const clipPath = reduced ? 'none' : `circle(${3 + clipP * 150}% at 50% 0%)`
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  // PENDIENTE ANTES DE PUBLICAR: conectar al CRM. Hoy solo muestra la confirmacion, no guarda el contacto.
+  const enviar = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
+    setEnviado(true)
   }
 
   return (
     <section
-      ref={sectionRef}
       id="agenda"
-      style={{
-        background: 'var(--color-primary)',
-        position: 'relative',
-        overflow: 'hidden',
-        scrollMarginTop: 60,
-        clipPath,
-        WebkitClipPath: clipPath,
-      }}
+      data-s="1.1"
+      className="inunda"
+      style={
+        {
+          '--cx': '50%',
+          background: 'var(--color-primary)',
+          position: 'relative',
+          overflow: 'hidden',
+          scrollMarginTop: 60,
+        } as React.CSSProperties
+      }
     >
-      {/* Decorative rings */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1000 1000"
         style={{
           position: 'absolute',
           left: '-34%',
-          bottom: '-88%',
+          bottom: fondoAnillos,
           width: '74%',
           height: 'auto',
           overflow: 'visible',
         }}
         fill="none"
-        strokeWidth="16"
+        strokeWidth={16}
       >
-        <circle cx="500" cy="500" r="490" stroke="#FBAF5C" />
-        <circle cx="500" cy="500" r="400" stroke="#FBAF5C" />
-        <circle cx="500" cy="500" r="310" stroke="#FBAF5C" />
-        <g className="contact-ring-spin">
-          <circle
-            cx="500"
-            cy="500"
-            r="490"
-            stroke="var(--color-bg)"
-            pathLength={100}
-            strokeDasharray="16 84"
-          />
+        <circle cx="500" cy="500" r="490" stroke="var(--color-primary-soft)"></circle>
+        <circle cx="500" cy="500" r="400" stroke="var(--color-primary-soft)"></circle>
+        <circle cx="500" cy="500" r="310" stroke="var(--color-primary-soft)"></circle>
+        <g className="giro">
+          <circle cx="500" cy="500" r="490" stroke="var(--color-bg)" pathLength={100} strokeDasharray="16 84"></circle>
         </g>
-        <g className="contact-ring-reverse">
+        <g className="giro b">
           <circle
             cx="500"
             cy="500"
@@ -88,13 +68,12 @@ export function Contact() {
             stroke="var(--color-text)"
             pathLength={100}
             strokeDasharray="10 90"
-          />
+          ></circle>
         </g>
       </svg>
-
       <div
         style={{
-          maxWidth: 'var(--content-width)',
+          maxWidth: 1296,
           margin: '0 auto',
           boxSizing: 'border-box',
           padding: 'clamp(72px, 9vw, 130px) clamp(20px, 4vw, 40px)',
@@ -109,28 +88,26 @@ export function Contact() {
             style={{
               margin: '0 0 20px',
               fontWeight: 500,
-              fontSize: 'clamp(44px, 6.4vw, 92px)',
+              fontSize: tamanoTitulo,
+              textWrap: principal ? undefined : 'balance',
               lineHeight: 0.96,
               letterSpacing: '-0.045em',
             }}
           >
-            Tú atiende tu negocio.
+            {titulo}
           </h2>
-          <p style={{ margin: 0, fontSize: 24, lineHeight: 1.35 }}>
-            Nosotros te respaldamos.
-          </p>
+          <p style={{ margin: 0, fontSize: 24, lineHeight: 1.35 }}>{texto}</p>
         </div>
-
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          {!submitted ? (
+          {pendiente && (
             <form
-              onSubmit={handleSubmit}
+              onSubmit={enviar}
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 22,
                 background: 'var(--color-bg)',
-                borderRadius: 'var(--radius)',
+                borderRadius: 28,
                 padding: 'clamp(24px, 3vw, 40px)',
               }}
             >
@@ -202,58 +179,47 @@ export function Contact() {
                     color: 'var(--color-text)',
                   }}
                 >
-                  <option>Un despacho que me respalde</option>
-                  <option>Si me conviene el IVA al 7%</option>
-                  <option>Ponerme al día con el SAT</option>
+                  {motivos.map((m) => (
+                    <option key={m}>{m}</option>
+                  ))}
                 </select>
               </label>
               <button
                 type="submit"
-                className="contact-submit"
-                style={{
-                  font: 'inherit',
-                  fontWeight: 600,
-                  fontSize: 20,
-                  minHeight: 62,
-                  border: 0,
-                  borderRadius: 31,
-                  background: 'var(--color-text)',
-                  color: 'var(--color-bg)',
-                  cursor: 'pointer',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  isolation: 'isolate',
-                  transition: 'color 0.3s',
-                }}
+                className="bt"
+                data-h="1"
+                style={
+                  {
+                    '--f': 'var(--color-primary)',
+                    '--t': 'var(--color-text)',
+                    font: 'inherit',
+                    fontWeight: 600,
+                    fontSize: 20,
+                    minHeight: 62,
+                    border: 0,
+                    borderRadius: 31,
+                    background: 'var(--color-ink)',
+                    color: 'var(--color-on-ink)',
+                    cursor: 'pointer',
+                  } as React.CSSProperties
+                }
               >
-                Agenda una asesoría
+                {boton}
               </button>
               <p style={{ margin: 0, fontSize: 15, color: 'var(--color-text-muted)' }}>
-                Usamos tus datos solo para contactarte.{' '}
-                <a href="#agenda" style={{ color: 'var(--color-text)' }}>
-                  Aviso de privacidad
-                </a>
+                {'Usamos tus datos solo para contactarte. '}
+                <a href="#agenda">Aviso de privacidad</a>
               </p>
             </form>
-          ) : (
+          )}
+          {enviado && (
             <div
               role="status"
-              className="contact-success"
-              style={{
-                background: 'var(--color-bg)',
-                borderRadius: 'var(--radius)',
-                padding: '48px 40px',
-                animation: 'abre 1.4s cubic-bezier(.16,1,.3,1) backwards',
-              }}
+              className="abre"
+              style={{ background: 'var(--color-bg)', borderRadius: 28, padding: '48px 40px' }}
             >
               <p
-                style={{
-                  margin: '0 0 10px',
-                  fontWeight: 600,
-                  fontSize: 36,
-                  lineHeight: 1.1,
-                  letterSpacing: '-0.03em',
-                }}
+                style={{ margin: '0 0 10px', fontWeight: 600, fontSize: 36, lineHeight: 1.1, letterSpacing: '-0.03em' }}
               >
                 Recibimos tus datos.
               </p>
@@ -262,48 +228,6 @@ export function Contact() {
           )}
         </div>
       </div>
-
-      <style>{`
-        @keyframes abre {
-          from { transform: scale(.7); opacity: 0; }
-        }
-        .contact-ring-spin {
-          transform-origin: 500px 500px;
-          animation: ring-rotate 26s linear infinite;
-        }
-        .contact-ring-reverse {
-          transform-origin: 500px 500px;
-          animation: ring-rotate 38s linear infinite reverse;
-        }
-        @keyframes ring-rotate {
-          to { transform: rotate(360deg); }
-        }
-        .contact-submit::before {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          left: 50%;
-          top: 50%;
-          width: 20px;
-          height: 20px;
-          margin: -10px;
-          border-radius: 50%;
-          background: var(--color-primary);
-          transform: scale(0);
-          transition: transform 0.7s cubic-bezier(.16,1,.3,1);
-        }
-        .contact-submit:hover::before {
-          transform: scale(60);
-        }
-        .contact-submit:hover {
-          color: var(--color-text) !important;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .contact-ring-spin, .contact-ring-reverse { animation: none; }
-          .contact-success { animation: none !important; }
-          .contact-submit::before { transition: none; }
-        }
-      `}</style>
     </section>
   )
 }

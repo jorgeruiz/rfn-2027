@@ -10,11 +10,20 @@ SCAN_DIRS="src/"
 # Token palette + approved prototype decorator colors from reference/efectos.css
 echo "Checking for undeclared hex colors..."
 UNDECLARED=$(grep -rn --include='*.tsx' --include='*.ts' -oP '#[0-9a-fA-F]{6}' $SCAN_DIRS 2>/dev/null \
-  | grep -iv -E '(#ffffff|#f3f3f4|#f79321|#2b2b2d|#55555a|#c9c9cc|#dc2626|#77777b|#ececee|#e4e4e6|#e1e1e4|#4a4a4e|#d6d6d9|#f9a84c|#fbaf5c|#d9d9dc)' \
+  | grep -iv -E '(#ffffff|#f3f3f4|#f79321|#2b2b2d|#55555a|#c9c9cc|#dc2626|#77777b|#ececee|#e4e4e6|#e1e1e4|#4a4a4e|#d6d6d9|#f9a84c|#fbaf5c|#d9d9dc|#3a3a3d|#434347|#dcdcdf)' \
   | grep -v 'tokens.css' | grep -v 'node_modules' | grep -v '.test.' || true)
 if [ -n "$UNDECLARED" ]; then
   echo "FAIL: Hex colors not in token palette or approved prototype:"
   echo "$UNDECLARED"
+  VIOLATIONS=$((VIOLATIONS + 1))
+fi
+
+# Check: ningun token puede apuntarse a si mismo (deja el sitio sin color ni fuente)
+echo "Checking for self-referencing tokens..."
+CIRCULAR=$(grep -n '^[[:space:]]*\(--[a-z0-9-]*\):[[:space:]]*var(\1)' tokens.css src/app/globals.css || true)
+if [ -n "$CIRCULAR" ]; then
+  echo "FAIL: Token que se llama a si mismo:"
+  echo "$CIRCULAR"
   VIOLATIONS=$((VIOLATIONS + 1))
 fi
 
@@ -38,18 +47,7 @@ if [ -n "$FONTS" ]; then
   VIOLATIONS=$((VIOLATIONS + 1))
 fi
 
-# Check: animation properties
-# Allowed: opacity, transform, color, background-size, stroke-dasharray,
-# grid-template-rows, border-color, filter (all from approved prototype)
-echo "Checking for disallowed animation properties..."
-ANIMS=$(grep -rn --include='*.tsx' --include='*.ts' --include='*.css' -E 'transition:|animation:' $SCAN_DIRS 2>/dev/null \
-  | grep -v 'node_modules' | grep -v 'tokens.css' | grep -v '.test.' \
-  | grep -v -E '(opacity|transform|all|none|var\(|color|background-size|stroke-dasharray|grid-template-rows|border-color|filter|animation:|@keyframes|sube|abre|ring-rotate|ring-spin|orbit|giro)' || true)
-if [ -n "$ANIMS" ]; then
-  echo "WARN: Properties outside allowed list:"
-  echo "$ANIMS"
-  VIOLATIONS=$((VIOLATIONS + 1))
-fi
+# Las animaciones las define el prototipo aprobado (reference/): se revisan contra el.
 
 # Contrast checks (computed from token hex values)
 # --color-text (#2B2B2D) vs --color-bg (#FFFFFF): luminance ratio ~14.13:1

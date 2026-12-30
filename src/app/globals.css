@@ -1,77 +1,54 @@
 @import "tailwindcss";
+/* Los tokens se definen SOLO en tokens.css. No los repitas aqui en @theme inline:
+   un token que apunta a si mismo queda invalido y deja el sitio sin color. */
 @import "../../tokens.css";
-
-@theme inline {
-  --color-bg: var(--color-bg);
-  --color-surface: var(--color-surface);
-  --color-primary: var(--color-primary);
-  --color-on-primary: var(--color-on-primary);
-  --color-text: var(--color-text);
-  --color-text-muted: var(--color-text-muted);
-  --color-border: var(--color-border);
-  --color-error: var(--color-error);
-  --font-heading: var(--font-heading);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
-}
-
-html {
-  scroll-behavior: auto;
-}
 
 body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-text);
   background: var(--color-bg);
-  font-size: var(--text-base);
-  line-height: 1.5;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: var(--color-text);
-}
+/* Tailwind quita la negrita y el estilo base; los tamanos vienen de cada seccion */
+strong { font-weight: 600; }
+button, input, select { color: inherit; }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--color-text);
-  outline-offset: 3px;
-}
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 8px 16px; background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
+.skip-link:focus { left: 0; }
 
-input[type="range"] {
-  accent-color: var(--color-primary);
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-tracking);
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  padding: 8px 16px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-weight: 600;
-}
-
-.skip-link:focus {
-  left: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* ── Efectos del prototipo aprobado (reference/) ── */
+a{color:var(--color-text)}a:hover{color:var(--color-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--color-text);outline-offset:3px;box-shadow:0 0 0 3px var(--color-bg)}
+input[type=range]{accent-color:var(--color-primary)}
+.giro{transform-origin:500px 500px;animation:giro 26s linear infinite}.giro.b{animation-duration:38s;animation-direction:reverse}.giro.c{animation-duration:18s}
+.orbita{animation:giro 80s linear infinite}.derecho{animation:giro 80s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+@keyframes abre{from{transform:scale(.7);opacity:0}}
+.sube{animation:sube 1s var(--easing) backwards}.abre{animation:abre 1.4s var(--easing) backwards}
+[data-h]{position:relative;overflow:hidden;isolation:isolate}
+[data-h]::before{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--f,var(--color-primary));transform:scale(0);transition:transform .7s var(--easing)}
+[data-h]:hover::before,[data-h]:focus-visible::before{transform:scale(var(--z,60))}
+.bt{transition:color .3s}.bt:hover,.bt:focus-visible{color:var(--t,var(--color-on-ink))!important}
+.fila .fl{transition:transform .5s var(--easing)}.fila:hover .fl{transform:translateX(10px) rotate(-45deg)}.fila .tx{transition:transform .5s var(--easing)}.fila:hover .tx{transform:translateX(18px)}
+.foto{filter:grayscale(1);transition:filter .8s,transform 1.2s var(--easing)}.foto:hover{filter:grayscale(0);transform:scale(1.05)}
+.liga{background:linear-gradient(var(--color-primary),var(--color-primary)) 0 100%/0 3px no-repeat;transition:background-size .4s}.liga:hover{background-size:100% 3px}
+.circ{transition:border-color .4s}.circ:hover{border-color:var(--color-primary)!important}
+.anillo,.mano{transition:stroke-dasharray .8s var(--easing),transform .8s var(--easing)}
+.det{display:grid;transition:grid-template-rows .5s var(--easing)}
+[data-mov="1"] [data-in]{opacity:0;transform:translateY(48px);transition:opacity .9s,transform .9s var(--easing)}[data-mov="1"] [data-in][data-on]{opacity:1;transform:none}
+[data-mov="1"] .inunda{clip-path:circle(calc(3% + var(--p)*150%) at var(--cx,72%) 0%)}
+[data-mov="1"] .lente{clip-path:circle(calc(14% + var(--p)*60%) at 50% 50%)}
+[data-mov="1"] .junta{transform:translateX(calc((1 - var(--p))*var(--dx)))}
+[data-mov="1"] [data-w]{transition:opacity .5s}
+.avance{stroke-dasharray:calc(var(--pg,0)*100px) 100px}
+.aguja{transition:transform 1.2s var(--easing)}.tramo{transition:stroke .4s,stroke-width .5s var(--easing)}
+.bola{isolation:isolate}.bola::after{content:"";z-index:-1;position:absolute;left:2%;top:calc(50% - 4px);width:96%;height:7px;border-radius:4px;background:var(--color-primary);transform:rotate(-16deg)}
+[data-mov="1"] .bola::after{transform:rotate(-16deg) scaleX(clamp(0,calc(var(--p)*2.4 - 1.2),1))}
+.paso{transition:stroke-dasharray 1.5s .3s var(--easing)}[data-mov="1"] [data-in]:not([data-on]) .paso{stroke-dasharray:0 101}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary .mas{transition:transform .5s var(--easing)}details[open] .mas{transform:rotate(135deg)}
+summary:focus-visible{outline:3px solid var(--color-text);outline-offset:3px}
+@media (max-width:640px){.gr{display:none}}
+@media (max-width:1100px){[data-mov="1"] .junta{transform:none}}
+@media (prefers-reduced-motion:reduce){.giro,.orbita,.derecho,.sube,.abre{animation:none}*,*::before{transition:none!important}}

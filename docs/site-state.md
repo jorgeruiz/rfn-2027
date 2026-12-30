@@ -32,17 +32,17 @@
 - [x] Foto de fundadora con clip-path lente que se abre con scroll, grayscale a color en hover
 - [x] Formulario de contacto con inundación circular naranja, anillos decorativos, estado de envío
 - [x] Footer con logo, teléfono, email, disclaimer
-- [x] Smooth scroll con Lenis sincronizado con GSAP ScrollTrigger
+- [x] Efectos de scroll del prototipo en `src/components/efectos/Escena.tsx`, sin librerías
 - [x] prefers-reduced-motion respetado en todos los componentes
 - [x] skip-to-content link de accesibilidad
 - [x] Schema.org AccountingService en JSON-LD
 - [x] Metadata SEO completa (title, description, OG, Twitter Cards)
 - [x] sitemap.ts y robots.ts
-- [x] Fuentes cargadas con next/font (Outfit + JetBrains Mono)
+- [x] Fuente Outfit cargada con next/font
 - [x] tokens.css como fuente de verdad del diseño
 - [x] verify-design.sh pasa limpio
 - [x] Auditoría completa con 0 fallos bloqueantes
-- [x] Páginas internas como placeholder (redirigen a home)
+- [x] Landings `/iva-7-resico` y `/ponte-al-dia-sat` completas
 
 ---
 
@@ -54,8 +54,7 @@
 
 ### No bloqueantes
 
-- **Páginas internas:** `/iva-7-resico` y `/ponte-al-dia-sat` son placeholders que redirigen a home. Jorge las pedirá por fases.
-- **Imagen OG default:** Falta crear `/public/og-default.jpg` (1200x630) para Open Graph.
+- **Imagen OG:** falta crear la imagen 1200x630 para compartir en redes.
 - **Aviso de privacidad:** El link "Aviso de privacidad" en el formulario apunta a `#agenda`. Necesita su propia página antes de publicar.
 - **GTM:** El contenedor GTM-T4MF5RB7 del sitio actual no está integrado. Confirmar con el cliente si sigue vigente para 2027.
 - **Eventos de analytics:** `generate_lead`, `click_tel`, `calculadora_iva_uso` no están implementados (dependen del CRM/GTM).
@@ -64,6 +63,14 @@
 ---
 
 ## Historial de cambios
+
+### 29 dic 2026 - Corrección para igualar el prototipo
+
+- Colores: `globals.css` redefinía cada token con su propio nombre y todos quedaban inválidos. Ahora viven solo en `tokens.css`.
+- Títulos en peso 500, ancho de 1296px y texto base de 19px, como el prototipo.
+- Secciones reconstruidas a partir de los HTML de `reference/`.
+- Landings de IVA y Ponte al día construidas.
+- Lenis y GSAP ya no se cargan en las páginas.
 
 ### 29 dic 2026 - Construcción inicial
 

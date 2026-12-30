@@ -1,59 +1,25 @@
-'use client'
-
-import { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Link from 'next/link'
 
-gsap.registerPlugin(ScrollTrigger)
+type Pagina = '/' | '/iva-7-resico' | '/ponte-al-dia-sat'
 
-const NAV_LINKS = [
-  { label: 'IVA al 7%', href: '/iva-7-resico', hideOnMobile: true },
-  { label: 'Radar 2027', href: '#radar', hideOnMobile: true },
-  { label: 'Ponte al día', href: '/ponte-al-dia-sat', hideOnMobile: true },
-  { label: 'Servicios', href: '#servicios', hideOnMobile: true },
-]
+const IVA = { texto: 'IVA al 7%', href: '/iva-7-resico' }
+const SAT = { texto: 'Ponte al día', href: '/ponte-al-dia-sat' }
+const INTERNAS = [{ texto: 'Inicio', href: '/' }, IVA, SAT]
 
-export function Header() {
-  const [progress, setProgress] = useState(0)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const headerRef = useRef<HTMLElement>(null)
+const ENLACES: Record<Pagina, { texto: string; href: string }[]> = {
+  '/': [IVA, { texto: 'Radar 2027', href: '#radar' }, SAT, { texto: 'Servicios', href: '#servicios' }],
+  '/iva-7-resico': INTERNAS,
+  '/ponte-al-dia-sat': INTERNAS,
+}
 
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0)
-    }
-
-    ScrollTrigger.create({
-      start: 0,
-      end: 'max',
-      onUpdate: updateProgress,
-    })
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => {
-        if (t.vars.onUpdate === updateProgress) t.kill()
-      })
-    }
-  }, [])
-
-  const dashArray = `${progress * 100} 100`
-
+export function Header({ pagina }: { pagina: Pagina }) {
+  const casa = pagina === '/' ? '#inicio' : '/'
   return (
-    <header
-      ref={headerRef}
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 20,
-        background: 'var(--color-bg)',
-      }}
-    >
+    <header style={{ position: 'sticky', top: 0, zIndex: 20, background: 'var(--color-bg)' }}>
       <div
         style={{
-          maxWidth: 'var(--content-width)',
+          maxWidth: 1296,
           margin: '0 auto',
           boxSizing: 'border-box',
           padding: '12px clamp(20px, 4vw, 40px)',
@@ -64,77 +30,38 @@ export function Header() {
           gap: '4px 28px',
         }}
       >
-        <a href="#inicio" aria-label="Respaldo Fiscal de Negocios, inicio">
+        <a href={casa} aria-label="Respaldo Fiscal de Negocios, inicio" style={{ display: 'block' }}>
           <Image
             src="/media/img/logo-rfn-gris.png"
             alt="Respaldo Fiscal de Negocios"
-            width={172}
-            height={48}
             style={{ display: 'block', width: 172, height: 'auto' }}
+            width={900}
+            height={271}
+            sizes="172px"
             priority
           />
         </a>
-
-        <button
-          type="button"
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="menu-toggle"
-          style={{
-            display: 'none',
-            background: 'transparent',
-            border: 0,
-            cursor: 'pointer',
-            padding: 8,
-            font: 'inherit',
-            fontSize: 'var(--text-lg)',
-            fontWeight: 600,
-          }}
-        >
-          {menuOpen ? '✕' : 'Menú'}
-        </button>
-
         <nav
           aria-label="Principal"
-          className={menuOpen ? 'nav-open' : ''}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '0 26px',
-            fontSize: 17,
-          }}
+          style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 26px', fontSize: 17 }}
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={link.hideOnMobile ? 'nav-link-desktop' : ''}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                textDecoration: 'none',
-                padding: '11px 0',
-                position: 'relative' as const,
-                backgroundImage: `linear-gradient(var(--color-primary), var(--color-primary))`,
-                backgroundPosition: '0 100%',
-                backgroundSize: '0 3px',
-                backgroundRepeat: 'no-repeat',
-                transition: 'background-size 0.4s',
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget.style.backgroundSize = '100% 3px')
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget.style.backgroundSize = '0 3px')
-              }}
-            >
-              {link.label}
-            </a>
-          ))}
+          {ENLACES[pagina].map((e) => {
+            const actual = e.href === pagina
+            return (
+              <Link
+                key={e.href}
+                className="liga gr"
+                href={e.href}
+                aria-current={actual ? 'page' : undefined}
+                style={{ textDecoration: 'none', padding: '11px 0', fontWeight: actual ? 600 : undefined }}
+              >
+                {e.texto}
+              </Link>
+            )
+          })}
           <a
+            className="liga"
             href="#agenda"
-            onClick={() => setMenuOpen(false)}
             style={{
               textDecoration: 'none',
               padding: '11px 0',
@@ -144,74 +71,22 @@ export function Header() {
               fontWeight: 600,
             }}
           >
-            <svg
-              aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              strokeWidth="4"
-            >
-              <circle cx="12" cy="12" r="9" stroke="#E4E4E6" />
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" strokeWidth={4}>
+              <circle cx="12" cy="12" r="9" stroke="var(--color-ring)"></circle>
               <circle
+                className="avance"
                 cx="12"
                 cy="12"
                 r="9"
                 pathLength={100}
                 stroke="var(--color-primary)"
-                strokeDasharray={dashArray}
                 transform="rotate(-90 12 12)"
-                style={{ transition: 'stroke-dasharray 0.3s' }}
-              />
+              ></circle>
             </svg>
             Agenda
           </a>
         </nav>
       </div>
-
-      {/* Mobile menu overlay */}
-      {menuOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            top: 72,
-            background: 'var(--color-bg)',
-            zIndex: 19,
-            display: 'flex',
-            flexDirection: 'column',
-            padding: '40px clamp(20px, 4vw, 40px)',
-            gap: 8,
-          }}
-        >
-          {[
-            ...NAV_LINKS,
-            { label: 'Agenda una asesoría', href: '#agenda', hideOnMobile: false },
-          ].map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                textDecoration: 'none',
-                fontSize: 'clamp(24px, 5vw, 32px)',
-                fontWeight: 500,
-                padding: '16px 0',
-                borderBottom: '1px solid var(--color-border)',
-              }}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
-
-      <style>{`
-        @media (max-width: 640px) {
-          .nav-link-desktop { display: none !important; }
-          .menu-toggle { display: block !important; }
-        }
-      `}</style>
     </header>
   )
 }
