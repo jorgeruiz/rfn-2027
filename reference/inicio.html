@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Prueba 2: el círculo que vigila</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2B2D}a:hover{color:#2B2B2D}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2B2B2D;outline-offset:3px;box-shadow:0 0 0 3px #FFF}
+input[type=range]{accent-color:#F79321}
+.giro{transform-origin:500px 500px;animation:giro 26s linear infinite}.giro.b{animation-duration:38s;animation-direction:reverse}.giro.c{animation-duration:18s}
+.orbita{animation:giro 80s linear infinite}.derecho{animation:giro 80s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+@keyframes abre{from{transform:scale(.7);opacity:0}}
+.sube{animation:sube 1s cubic-bezier(.16,1,.3,1) backwards}.abre{animation:abre 1.4s cubic-bezier(.16,1,.3,1) backwards}
+[data-h]{position:relative;overflow:hidden;isolation:isolate}
+[data-h]::before{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--f,#F79321);transform:scale(0);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+[data-h]:hover::before,[data-h]:focus-visible::before{transform:scale(var(--z,60))}
+.bt{transition:color .3s}.bt:hover,.bt:focus-visible{color:var(--t,#FFF)!important}
+.fila .fl{transition:transform .5s cubic-bezier(.16,1,.3,1)}.fila:hover .fl{transform:translateX(10px) rotate(-45deg)}.fila .tx{transition:transform .5s cubic-bezier(.16,1,.3,1)}.fila:hover .tx{transform:translateX(18px)}
+.foto{filter:grayscale(1);transition:filter .8s,transform 1.2s cubic-bezier(.16,1,.3,1)}.foto:hover{filter:grayscale(0);transform:scale(1.05)}
+.liga{background:linear-gradient(#F79321,#F79321) 0 100%/0 3px no-repeat;transition:background-size .4s}.liga:hover{background-size:100% 3px}
+.circ{transition:border-color .4s}.circ:hover{border-color:#F79321!important}
+.anillo,.mano{transition:stroke-dasharray .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.det{display:grid;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+[data-mov="1"] [data-in]{opacity:0;transform:translateY(48px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}[data-mov="1"] [data-in][data-on]{opacity:1;transform:none}
+[data-mov="1"] .inunda{clip-path:circle(calc(3% + var(--p)*150%) at var(--cx,72%) 0%)}
+[data-mov="1"] .lente{clip-path:circle(calc(14% + var(--p)*60%) at 50% 50%)}
+[data-mov="1"] .junta{transform:translateX(calc((1 - var(--p))*var(--dx)))}
+[data-mov="1"] [data-w]{transition:opacity .5s}
+.avance{stroke-dasharray:calc(var(--pg,0)*100px) 100px}
+@media (max-width:640px){.gr{display:none}}
+@media (max-width:1100px){[data-mov="1"] .junta{transform:none}}
+@media (prefers-reduced-motion:reduce){.giro,.orbita,.derecho,.sube,.abre{animation:none}*,*::before{transition:none!important}}
+</style>
+</helmet>
+<div ref="{{ raiz }}" data-mov="0" style="font-family: 'Outfit', Arial, sans-serif; color: #2B2B2D; background: #FFFFFF; overflow-x: clip; font-size: 19px; line-height: 1.5">
+
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: 12px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
+<a href="#inicio" aria-label="Respaldo Fiscal de Negocios, inicio" style="display: block"><img src="/media/img/logo-rfn-gris.png" alt="Respaldo Fiscal de Negocios" style="display: block; width: 172px; height: auto"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; font-size: 17px">
+<a class="liga gr" href="iva-7-resico.html" style="text-decoration: none; padding: 11px 0">IVA al 7%</a>
+<a class="liga gr" href="#radar" style="text-decoration: none; padding: 11px 0">Radar 2027</a>
+<a class="liga gr" href="ponte-al-dia-sat.html" style="text-decoration: none; padding: 11px 0">Ponte al día</a>
+<a class="liga gr" href="#servicios" style="text-decoration: none; padding: 11px 0">Servicios</a>
+<a class="liga" href="#agenda" style="text-decoration: none; padding: 11px 0; display: inline-flex; align-items: center; gap: 10px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="4"><circle cx="12" cy="12" r="9" stroke="#E4E4E6"></circle><circle class="avance" cx="12" cy="12" r="9" pathLength="100" stroke="#F79321" transform="rotate(-90 12 12)"></circle></svg>Agenda</a>
+</nav>
+</div>
+</header>
+
+<section id="inicio" style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(28px, 3vw, 44px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 100px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 24px">
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 28px; position: relative; z-index: 2">
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance"><span class="sube" style="display: block">Tu empresa en orden.</span><span class="sube" style="display: block; color: #77777B; animation-delay: 0.15s">Tu tranquilidad en marcha.</span></h1>
+<p class="sube" style="margin: 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; max-width: 470px; animation-delay: 0.3s">Vigilamos tu situación fiscal y te avisamos antes de que sea un problema.</p>
+<div class="sube" style="display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; animation-delay: 0.42s">
+<a class="bt" data-h="1" href="#agenda" style="--f: #2B2B2D; display: inline-flex; align-items: center; min-height: 62px; box-sizing: border-box; padding: 0 34px; border-radius: 31px; background: #F79321; color: #2B2B2D; font-weight: 600; font-size: 20px; text-decoration: none">Agenda una asesoría</a>
+<a class="liga" href="tel:+528177708414" style="font-weight: 500; font-size: 20px; text-decoration: none; padding: 10px 0">(81) 7770 8414</a>
+</div>
+</div>
+<div class="abre" style="flex: 1 1 440px; min-width: 0; position: relative; aspect-ratio: 1; max-width: 660px">
+<div data-par="26" style="position: absolute; inset: 0"><svg aria-hidden="true" viewBox="0 0 1000 1000" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" fill="none" stroke-width="13"><circle cx="500" cy="500" r="490" stroke="#ECECEE"></circle><circle cx="500" cy="500" r="408" stroke="#ECECEE"></circle><circle cx="500" cy="500" r="326" stroke="#ECECEE"></circle><g class="giro"><circle cx="500" cy="500" r="490" stroke="#F79321" pathLength="100" stroke-dasharray="22 78"></circle></g><g class="giro b"><circle cx="500" cy="500" r="408" stroke="#2B2B2D" pathLength="100" stroke-dasharray="12 88"></circle></g><g class="giro c"><circle cx="500" cy="500" r="326" stroke="#F79321" pathLength="100" stroke-dasharray="34 66"></circle></g></svg></div>
+<div data-par="-14" style="position: absolute; inset: 22%; border-radius: 50%; overflow: hidden"><img class="foto" src="/media/img/equipo-contadores-rfn.jpg" alt="Equipo de Respaldo Fiscal de Negocios revisando documentos" style="width: 100%; height: 100%; object-fit: cover; object-position: 38% 20%; display: block"></div>
+<div class="orbita" style="position: absolute; inset: 0; font-size: clamp(14px, 1.3vw, 18px); font-weight: 500; line-height: 1.2; pointer-events: none">
+<div style="position: absolute; left: 50%; top: 9.2%"><div class="derecho" style="width: max-content; margin-left: -58px; margin-top: -20px; background: #FFFFFF; border: 2px solid #2B2B2D; border-radius: 22px; padding: 8px 16px">Declaraciones</div></div>
+<div style="position: absolute; left: 90.8%; top: 50%"><div class="derecho" style="width: max-content; margin-left: -50px; margin-top: -20px; background: #FFFFFF; border: 2px solid #2B2B2D; border-radius: 22px; padding: 8px 16px">Sello digital</div></div>
+<div style="position: absolute; left: 50%; top: 90.8%"><div class="derecho" style="width: max-content; margin-left: -62px; margin-top: -20px; background: #FFFFFF; border: 2px solid #2B2B2D; border-radius: 22px; padding: 8px 16px">Avisos del SAT</div></div>
+<div style="position: absolute; left: 9.2%; top: 50%"><div class="derecho" style="width: max-content; margin-left: -44px; margin-top: -20px; background: #FFFFFF; border: 2px solid #2B2B2D; border-radius: 22px; padding: 8px 16px">Impuestos</div></div>
+</div>
+</div>
+</section>
+
+<section data-s="1.15" class="inunda" style="background: #F79321">
+<div data-frase="1" style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(88px, 12vw, 180px) clamp(20px, 4vw, 40px)">
+<p style="margin: 0; font-weight: 500; font-size: clamp(34px, 5.2vw, 74px); line-height: 1.1; letter-spacing: -0.03em; max-width: 1120px"><span data-w="1">Como dueño ves ventas, </span><span data-w="1">marketing, clientes </span><span data-w="1">y operación. </span><span data-w="1">Además te toca </span><span data-w="1">cuidar las finanzas </span><span data-w="1">y perseguir a tu contador. </span><span data-w="1" style="display: table; color: #FFFFFF; background: #2B2B2D; padding: 0.06em 0.3em 0.12em; margin-top: 0.35em; border-radius: 0.7em">No tendría que ser así.</span></p>
+</div>
+</section>
+
+<section style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px)">
+<h2 data-in="1" style="margin: 0 0 36px; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">¿Qué te trae por aquí?</h2>
+<div data-in="1" style="border-top: 2px solid #2B2B2D">
+<a class="fila" data-h="1" href="iva-7-resico.html" style="--z: 140; display: flex; align-items: center; gap: 24px; padding: 34px 8px; border-bottom: 1px solid #C9C9CC; text-decoration: none"><span class="tx" style="flex: 1 1 0; min-width: 0; font-weight: 500; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em">¿Me conviene el IVA al 7%?</span><svg class="fl" aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" style="flex: 0 0 auto; margin-right: 14px" fill="none" stroke="#2B2B2D" stroke-width="4"><path d="M6 23h32M25 10l13 13-13 13"></path></svg></a>
+<a class="fila" data-h="1" href="ponte-al-dia-sat.html" style="--z: 140; display: flex; align-items: center; gap: 24px; padding: 34px 8px; border-bottom: 1px solid #C9C9CC; text-decoration: none"><span class="tx" style="flex: 1 1 0; min-width: 0; font-weight: 500; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em">Tengo pendientes con el SAT</span><svg class="fl" aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" style="flex: 0 0 auto; margin-right: 14px" fill="none" stroke="#2B2B2D" stroke-width="4"><path d="M6 23h32M25 10l13 13-13 13"></path></svg></a>
+<a class="fila" data-h="1" href="#agenda" style="--z: 140; display: flex; align-items: center; gap: 24px; padding: 34px 8px; border-bottom: 1px solid #C9C9CC; text-decoration: none"><span class="tx" style="flex: 1 1 0; min-width: 0; font-weight: 500; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em">Mi contador no me responde</span><svg class="fl" aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" style="flex: 0 0 auto; margin-right: 14px" fill="none" stroke="#2B2B2D" stroke-width="4"><path d="M6 23h32M25 10l13 13-13 13"></path></svg></a>
+</div>
+</section>
+
+<section id="calculadora" style="background: #F3F3F4; scroll-margin-top: 70px">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center">
+<div data-in="1" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">¿Te conviene el IVA al 7%?</h2>
+<p style="margin: 0; font-size: 20px; color: #55555A; max-width: 480px">En 2027, si estás en RESICO, puedes elegir pagarle al SAT el 7% de lo que cobras, sin restar el IVA de tus gastos. Mueve los números.</p>
+<div role="group" aria-label="Ejemplos" style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ ejemplos }}" as="j" hint-placeholder-count="3"><button type="button" class="bt" data-h="1" aria-pressed="{{ j.si }}" onClick="{{ j.usar }}" style="--f: #2B2B2D; font: inherit; font-size: 17px; font-weight: 500; min-height: 46px; padding: 0 20px; border-radius: 23px; border: 2px solid #2B2B2D; cursor: pointer; background: {{ j.fondo }}; color: {{ j.tinta }}">{{ j.texto }}</button></sc-for></div>
+<div><label for="p2cobro" style="font-weight: 500">Lo que cobras al mes, sin IVA</label><input id="p2cobro" type="text" inputmode="numeric" value="{{ cobroTxt }}" onChange="{{ ponCobro }}" style="display: block; font: inherit; font-weight: 500; font-size: 38px; letter-spacing: -0.02em; height: 62px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"><input type="range" aria-label="Ajustar lo que cobras al mes" min="0" max="1000000" step="5000" value="{{ cobro }}" onChange="{{ ponCobro }}" style="width: 100%; height: 36px; margin: 4px 0 0"></div>
+<div><label for="p2gasto" style="font-weight: 500">Tus gastos del mes con IVA, sin IVA</label><input id="p2gasto" type="text" inputmode="numeric" value="{{ gastoTxt }}" onChange="{{ ponGasto }}" style="display: block; font: inherit; font-weight: 500; font-size: 38px; letter-spacing: -0.02em; height: 62px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"><input type="range" aria-label="Ajustar tus gastos del mes" min="0" max="1000000" step="5000" value="{{ gasto }}" onChange="{{ ponGasto }}" style="width: 100%; height: 36px; margin: 4px 0 0"></div>
+</div>
+<div data-in="1" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: center">
+<div style="position: relative; width: 100%; max-width: 560px; aspect-ratio: 1">
+<svg aria-hidden="true" viewBox="0 0 560 560" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none"><circle cx="280" cy="280" r="254" stroke="#E1E1E4" stroke-width="40"></circle><circle cx="280" cy="280" r="202" stroke="#E1E1E4" stroke-width="40"></circle><circle class="anillo" cx="280" cy="280" r="254" pathLength="100" stroke="#2B2B2D" stroke-width="40" stroke-dasharray="{{ dashNormal }}" transform="rotate(-90 280 280)"></circle><circle class="anillo" cx="280" cy="280" r="202" pathLength="100" stroke="#F79321" stroke-width="40" stroke-dasharray="{{ dashSiete }}" transform="rotate(-90 280 280)"></circle></svg>
+<div aria-live="polite" style="position: absolute; inset: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px"><strong style="font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.04em">{{ difTxt }}</strong><span style="font-size: clamp(16px, 1.5vw, 20px); line-height: 1.3; max-width: 210px">{{ difNota }}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; font-size: 19px"><span style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #2B2B2D"></span>IVA normal <strong style="font-weight: 600">{{ normalTxt }}</strong></span><span style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #F79321"></span>Opción 7% <strong style="font-weight: 600">{{ sieteTxt }}</strong></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #55555A; text-align: center; max-width: 460px">Estimación con tasa de 16% y sin retenciones. A tu cliente le sigues cobrando el IVA normal.</p>
+</div>
+</div>
+</section>
+
+<div style="background: #F3F3F4"><section id="radar" data-s="1.15" data-radar="1" class="inunda" style="--cx: 28%; background: #2B2B2D; color: #FFFFFF; scroll-margin-top: 60px">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 130px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; position: relative; aspect-ratio: 1; max-width: 600px">
+<svg aria-hidden="true" viewBox="0 0 600 600" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none"><circle cx="300" cy="300" r="238" stroke="#4A4A4E" stroke-width="14"></circle><circle cx="300" cy="300" r="206" stroke="#3A3A3D" stroke-width="3"></circle><circle class="anillo" cx="300" cy="300" r="238" pathLength="360" stroke="#F79321" stroke-width="14" stroke-dasharray="{{ dashRadar }}" transform="rotate(-90 300 300)"></circle><g fill="#D6D6D9" font-size="19" font-weight="500" text-anchor="middle" stroke="none"><text x="373" y="33">ENE</text><text x="498" y="109">FEB</text><text x="572" y="234">MAR</text><text x="572" y="380">ABR</text><text x="498" y="505">MAY</text><text x="373" y="580">JUN</text><text x="227" y="580">JUL</text><text x="102" y="505">AGO</text><text x="28" y="380">SEP</text><text x="28" y="234">OCT</text><text x="102" y="109">NOV</text><text x="227" y="33">DIC</text></g><g class="mano" style="transform-origin: 300px 300px; transform: {{ giroMano }}"><circle cx="300" cy="62" r="19" fill="#FFFFFF" stroke="#F79321" stroke-width="9"></circle></g></svg>
+<div style="position: absolute; inset: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px"><strong style="font-weight: 600; font-size: clamp(40px, 5vw, 68px); line-height: 0.95; letter-spacing: -0.04em">{{ activa.dia }}</strong><span style="font-size: clamp(18px, 1.7vw, 22px); font-weight: 500; color: #F9A84C">{{ activa.falta }}</span></div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">Tu año fiscal, vigilado.</h2>
+<p style="margin: 0 0 28px; font-size: 20px; color: #D6D6D9">Las fechas de 2027 que revisamos por ti.</p>
+<div style="border-top: 2px solid #FFFFFF"><sc-for list="{{ fechas }}" as="x" hint-placeholder-count="5"><div style="border-bottom: 1px solid #55555A"><button type="button" onClick="{{ x.ver }}" onMouseEnter="{{ x.ver }}" onFocus="{{ x.ver }}" aria-expanded="{{ x.si }}" style="font: inherit; width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer; padding: 16px 0 0; min-height: 60px; font-weight: 500; font-size: 23px; line-height: 1.25; transition: color 0.3s; color: {{ x.tinta }}">{{ x.titulo }}</button><div class="det" style="grid-template-rows: {{ x.alto }}"><p style="margin: 0; overflow: hidden; min-height: 0; font-size: 18px; color: #D6D6D9">{{ x.texto }}</p></div><div style="height: 16px"></div></div></sc-for></div>
+</div>
+</div>
+</section></div>
+
+<section id="servicios" style="padding: clamp(64px, 8vw, 120px) 0; scroll-margin-top: 40px">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 40px)">
+<h2 data-in="1" style="margin: 0 0 48px; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; max-width: 760px">Todo lo contable y fiscal, en un solo despacho.</h2>
+<div data-s="0.8" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 6px">
+<div class="junta" style="--dx: 340px; flex: 0 1 400px; min-width: 330px; max-width: 100%"><div class="circ" data-h="1" style="--z: 46; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 12px solid #2B2B2D; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9%"><h3 style="margin: 0 0 12px; font-weight: 600; font-size: 27px; line-height: 1.1; letter-spacing: -0.02em">Cumplir cada mes</h3><p style="margin: 0; font-size: 17px; line-height: 1.5">Contabilidad e impuestos<br>Estados financieros<br>Facturación y cobranza<br>Personal y nómina<br>REPSE<br>SIROC</p></div></div>
+<div style="flex: 0 1 400px; min-width: 330px; max-width: 100%"><div class="circ" data-h="1" style="--z: 46; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 12px solid #F79321; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9%"><h3 style="margin: 0 0 12px; font-weight: 600; font-size: 27px; line-height: 1.1; letter-spacing: -0.02em">Prevenir y planear</h3><p style="margin: 0; font-size: 17px; line-height: 1.5">Planeación fiscal<br>Regularización y trámites<br>Auditoría contable y fiscal</p></div></div>
+<div class="junta" style="--dx: -340px; flex: 0 1 400px; min-width: 330px; max-width: 100%"><div class="circ" data-h="1" style="--z: 46; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 12px solid #C9C9CC; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9%"><h3 style="margin: 0 0 12px; font-weight: 600; font-size: 27px; line-height: 1.1; letter-spacing: -0.02em">Fortalecer</h3><p style="margin: 0; font-size: 17px; line-height: 1.5">Constitución de empresas<br>Contador en tus oficinas<br>Reclutamiento contable y fiscal</p></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div data-s="0.9" style="height: clamp(340px, 46vw, 640px)"><div class="lente" style="height: 100%; overflow: hidden"><img class="foto" src="/media/img/patricia-leal-rfn.jpg" alt="Patricia Leal en una reunión de trabajo frente a una tableta" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block"></div></div>
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(44px, 5vw, 72px) clamp(20px, 4vw, 40px) clamp(72px, 9vw, 130px); display: flex; flex-wrap: wrap; gap: 28px 72px; align-items: flex-end">
+<blockquote data-in="1" style="margin: 0; flex: 2 1 520px; font-weight: 500; font-size: clamp(30px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance">“Trabajamos incansablemente para brindarte la tranquilidad que buscas.”</blockquote>
+<p data-in="1" style="margin: 0; flex: 1 1 260px; font-size: 19px"><strong style="font-weight: 600">Patricia Leal</strong><br>Directora Fundadora<br><span style="color: #55555A">Más de 30 años de experiencia</span></p>
+</div>
+</section>
+
+<section id="agenda" data-s="1.1" class="inunda" style="--cx: 50%; background: #F79321; position: relative; overflow: hidden; scroll-margin-top: 60px">
+<svg aria-hidden="true" viewBox="0 0 1000 1000" style="position: absolute; left: -34%; bottom: -88%; width: 74%; height: auto; overflow: visible" fill="none" stroke-width="16"><circle cx="500" cy="500" r="490" stroke="#FBAF5C"></circle><circle cx="500" cy="500" r="400" stroke="#FBAF5C"></circle><circle cx="500" cy="500" r="310" stroke="#FBAF5C"></circle><g class="giro"><circle cx="500" cy="500" r="490" stroke="#FFFFFF" pathLength="100" stroke-dasharray="16 84"></circle></g><g class="giro b"><circle cx="500" cy="500" r="400" stroke="#2B2B2D" pathLength="100" stroke-dasharray="10 90"></circle></g></svg>
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 130px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 80px; position: relative">
+<div style="flex: 1 1 460px; min-width: 0"><h2 style="margin: 0 0 20px; font-weight: 500; font-size: clamp(44px, 6.4vw, 92px); line-height: 0.96; letter-spacing: -0.045em">Tú atiende tu negocio.</h2><p style="margin: 0; font-size: 24px; line-height: 1.35">Nosotros te respaldamos.</p></div>
+<div style="flex: 1 1 420px; min-width: 0">
+<sc-if value="{{ pendiente }}" hint-placeholder-val="{{ true }}"><form onSubmit="{{ enviar }}" style="display: flex; flex-direction: column; gap: 22px; background: #FFFFFF; border-radius: 28px; padding: clamp(24px, 3vw, 40px)">
+<label style="font-weight: 500; font-size: 17px">Nombre<input type="text" name="nombre" autocomplete="name" required style="display: block; font: inherit; font-weight: 400; font-size: 22px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"></label>
+<label style="font-weight: 500; font-size: 17px">Teléfono<input type="tel" name="telefono" autocomplete="tel" required style="display: block; font: inherit; font-weight: 400; font-size: 22px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"></label>
+<label style="font-weight: 500; font-size: 17px">¿Qué quieres revisar?<select name="motivo" style="display: block; font: inherit; font-weight: 400; font-size: 20px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: #FFFFFF; color: #2B2B2D"><option>Un despacho que me respalde</option><option>Si me conviene el IVA al 7%</option><option>Ponerme al día con el SAT</option></select></label>
+<button type="submit" class="bt" data-h="1" style="--f: #F79321; --t: #2B2B2D; font: inherit; font-weight: 600; font-size: 20px; min-height: 62px; border: 0; border-radius: 31px; background: #2B2B2D; color: #FFFFFF; cursor: pointer">Agenda una asesoría</button>
+<p style="margin: 0; font-size: 15px; color: #55555A">Usamos tus datos solo para contactarte. <a href="#agenda">Aviso de privacidad</a></p>
+</form></sc-if>
+<sc-if value="{{ enviado }}" hint-placeholder-val="{{ false }}"><div role="status" class="abre" style="background: #FFFFFF; border-radius: 28px; padding: 48px 40px"><p style="margin: 0 0 10px; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -0.03em">Recibimos tus datos.</p><p style="margin: 0; font-size: 20px">Te llamamos para agendar.</p></div></sc-if>
+</div>
+</div>
+</section>
+
+<footer style="background: #2B2B2D; color: #FFFFFF; position: relative">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; font-size: 17px"><img src="/media/img/logo-rfn-blanco.png" alt="Respaldo Fiscal de Negocios" style="width: 210px; height: auto; display: block"><span><a class="liga" href="tel:+528177708414" style="color: #FFFFFF; text-decoration: none; display: inline-block; padding: 10px 0; margin-right: 26px">(81) 7770 8414</a><a class="liga" href="mailto:info@rfn.mx" style="color: #FFFFFF; text-decoration: none; display: inline-block; padding: 10px 0">info@rfn.mx</a></span><span style="flex: 1 1 100%; font-size: 15px; color: #C9C9CC">Despacho contable y fiscal en Monterrey. La información de este sitio es general y no sustituye una asesoría.</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":6625}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cobro: 200000, gasto: 60000, ver: 8400, fecha: 2, enviado: false };
+    this.raiz = (el) => { this.el = el; };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.pide = () => { if (!this.cuadro) this.cuadro = requestAnimationFrame(() => { this.cuadro = 0; this.mide(); }); };
+    this.puntero = (e) => {
+      if (!this.el) return;
+      const t = e.target.closest && e.target.closest('[data-h]');
+      if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }
+      if (this.mq.matches || e.pointerType === 'touch') return;
+      const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+      this.el.querySelectorAll('[data-par]').forEach((n) => { const k = Number(n.dataset.par); n.style.transition = 'transform 0.8s cubic-bezier(.16,1,.3,1)'; n.style.transform = 'translate(' + x * k + 'px,' + y * k + 'px)'; });
+    };
+    window.addEventListener('scroll', this.pide, { capture: true, passive: true });
+    window.addEventListener('resize', this.pide);
+    this.mq.addEventListener('change', this.pide);
+    this.el && this.el.addEventListener('pointermove', this.puntero);
+    this.mide();
+    this.espera = setTimeout(this.pide, 600);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.pide, { capture: true });
+    window.removeEventListener('resize', this.pide);
+    this.mq.removeEventListener('change', this.pide);
+    this.el && this.el.removeEventListener('pointermove', this.puntero);
+    clearTimeout(this.espera); cancelAnimationFrame(this.cuadro); cancelAnimationFrame(this.cuenta);
+  }
+  mide() {
+    const r = this.el; if (!r) return;
+    const vh = window.innerHeight, caja = r.getBoundingClientRect();
+    const mov = !this.mq.matches && caja.height > vh * 1.4;
+    r.setAttribute('data-mov', mov ? '1' : '0');
+    const lim = (n) => Math.min(1, Math.max(0, n));
+    r.style.setProperty('--pg', mov ? lim(-caja.top / (caja.height - vh)) : 0);
+    r.querySelectorAll('[data-s]').forEach((n) => {
+      const p = mov ? lim((vh - n.getBoundingClientRect().top) / (vh * Number(n.dataset.s))) : 1;
+      n.style.setProperty('--p', p);
+    });
+    r.querySelectorAll('[data-in]').forEach((n) => { if (n.getBoundingClientRect().top < vh * 0.88) n.setAttribute('data-on', '1'); });
+    const f = r.querySelector('[data-frase]');
+    if (f) {
+      const p = (vh * 0.72 - f.getBoundingClientRect().top) / (vh * 0.62), w = f.querySelectorAll('[data-w]');
+      w.forEach((n, i) => { n.style.opacity = !mov || p * w.length > i ? 1 : 0.18; });
+    }
+    const d = r.querySelector('[data-radar]');
+    if (d && mov && !this.tocado) {
+      const p = (vh * 0.45 - d.getBoundingClientRect().top) / (vh * 0.7);
+      const i = Math.min(4, Math.max(0, Math.floor(p * 5)));
+      if (i !== this.state.fecha) this.setState({ fecha: i });
+    }
+  }
+  cambia(cobro, gasto) {
+    this.setState({ cobro, gasto });
+    const meta = Math.abs(0.16 * (cobro - gasto) - 0.07 * cobro), desde = this.state.ver, t0 = performance.now();
+    cancelAnimationFrame(this.cuenta);
+    if (this.mq && this.mq.matches) { this.setState({ ver: meta }); return; }
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / 600), s = 1 - Math.pow(1 - k, 3);
+      this.setState({ ver: desde + (meta - desde) * s });
+      if (k < 1) this.cuenta = requestAnimationFrame(paso);
+    };
+    this.cuenta = requestAnimationFrame(paso);
+  }
+  renderVals() {
+    const { cobro, gasto, ver, fecha } = this.state;
+    const num = (e) => Math.min(Number(String(e.target.value).replace(/[^0-9]/g, '')) || 0, 5000000);
+    const pesos = (n) => '$' + Math.round(n).toLocaleString('es-MX');
+    const saldo = 0.16 * (cobro - gasto), normal = Math.max(saldo, 0), siete = 0.07 * cobro;
+    const tope = Math.max(normal, siete, 1), dif = saldo - siete;
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const falta = (m, d, ya) => { const n = Math.round((new Date(2027, m - 1, d) - hoy) / 864e5); return n > 1 ? 'Faltan ' + n + ' días' : n === 1 ? 'Falta 1 día' : n === 0 ? 'Es hoy' : ya; };
+    const datos = [
+      { dia: '1 enero', ang: 1, titulo: 'Arranca la opción de IVA al 7%', texto: 'Para personas físicas y morales en RESICO.', falta: falta(1, 1, 'Ya vigente') },
+      { dia: '+30 días', ang: 30, titulo: 'Aviso para elegir el 7%', texto: 'Dentro de los 30 días siguientes a tu primer cobro del año.', falta: 'Según tu cobro' },
+      { dia: '31 marzo', ang: 88, titulo: 'Anual de personas morales', texto: 'Con los resultados de 2026.', falta: falta(3, 31, 'Ya venció') },
+      { dia: '30 abril', ang: 118, titulo: 'Anual de personas físicas', texto: 'Aplica según tu régimen.', falta: falta(4, 30, 'Ya venció') },
+      { dia: '31 dic', ang: 358, titulo: 'Cierra el programa para ponerte al día', texto: 'Adeudos de 2025 o antes, sin multas ni recargos si cumples los requisitos.', falta: falta(12, 31, 'Ya venció') }
+    ];
+    return {
+      raiz: this.raiz, cobro, gasto, cobroTxt: pesos(cobro), gastoTxt: pesos(gasto),
+      ponCobro: (e) => this.cambia(num(e), gasto), ponGasto: (e) => this.cambia(cobro, num(e)),
+      normalTxt: saldo < 0 ? pesos(-saldo) + ' a favor' : pesos(normal), sieteTxt: pesos(siete),
+      dashNormal: (normal / tope) * 100.6 + ' 101', dashSiete: (siete / tope) * 100.6 + ' 101',
+      difTxt: pesos(ver),
+      difNota: cobro === 0 ? 'Escribe cuánto cobras' : Math.abs(dif) < 1 ? 'Pagarías lo mismo con las dos' : dif > 0 ? 'menos al mes con la opción del 7%' : 'más al mes con el 7%. Te conviene el IVA normal',
+      ejemplos: [['Pocas compras', 200000, 40000], ['Punto de equilibrio', 200000, 112500], ['Muchas compras', 200000, 160000]].map(([texto, c, g]) => {
+        const si = c === cobro && g === gasto;
+        return { texto, si, fondo: si ? '#2B2B2D' : 'transparent', tinta: si ? '#FFFFFF' : '#2B2B2D', usar: () => this.cambia(c, g) };
+      }),
+      activa: datos[fecha], dashRadar: datos[fecha].ang + ' 360', giroMano: 'rotate(' + datos[fecha].ang + 'deg)',
+      fechas: datos.map((x, i) => ({ ...x, si: i === fecha, tinta: i === fecha ? '#F9A84C' : '#FFFFFF', alto: i === fecha ? '1fr' : '0fr', ver: () => { this.tocado = true; this.setState({ fecha: i }); } })),
+      enviar: (e) => { e.preventDefault(); this.setState({ enviado: true }); },
+      enviado: this.state.enviado, pendiente: !this.state.enviado
+    };
+  }
+}
+</script>
+</body>
+</html>

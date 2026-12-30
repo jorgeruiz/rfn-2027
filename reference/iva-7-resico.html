@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>¿Te conviene el IVA al 7%?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B2B2D}a:hover{color:#2B2B2D}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2B2B2D;outline-offset:3px;box-shadow:0 0 0 3px #FFF}
+input[type=range]{accent-color:#F79321}
+.giro{transform-origin:500px 500px;animation:giro 26s linear infinite}.giro.b{animation-duration:38s;animation-direction:reverse}.giro.c{animation-duration:18s}
+.orbita{animation:giro 80s linear infinite}.derecho{animation:giro 80s linear infinite reverse}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+@keyframes abre{from{transform:scale(.7);opacity:0}}
+.sube{animation:sube 1s cubic-bezier(.16,1,.3,1) backwards}.abre{animation:abre 1.4s cubic-bezier(.16,1,.3,1) backwards}
+[data-h]{position:relative;overflow:hidden;isolation:isolate}
+[data-h]::before{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--f,#F79321);transform:scale(0);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+[data-h]:hover::before,[data-h]:focus-visible::before{transform:scale(var(--z,60))}
+.bt{transition:color .3s}.bt:hover,.bt:focus-visible{color:var(--t,#FFF)!important}
+.fila .fl{transition:transform .5s cubic-bezier(.16,1,.3,1)}.fila:hover .fl{transform:translateX(10px) rotate(-45deg)}.fila .tx{transition:transform .5s cubic-bezier(.16,1,.3,1)}.fila:hover .tx{transform:translateX(18px)}
+.foto{filter:grayscale(1);transition:filter .8s,transform 1.2s cubic-bezier(.16,1,.3,1)}.foto:hover{filter:grayscale(0);transform:scale(1.05)}
+.liga{background:linear-gradient(#F79321,#F79321) 0 100%/0 3px no-repeat;transition:background-size .4s}.liga:hover{background-size:100% 3px}
+.circ{transition:border-color .4s}.circ:hover{border-color:#F79321!important}
+.anillo,.mano{transition:stroke-dasharray .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.det{display:grid;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+[data-mov="1"] [data-in]{opacity:0;transform:translateY(48px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}[data-mov="1"] [data-in][data-on]{opacity:1;transform:none}
+[data-mov="1"] .inunda{clip-path:circle(calc(3% + var(--p)*150%) at var(--cx,72%) 0%)}
+[data-mov="1"] .lente{clip-path:circle(calc(14% + var(--p)*60%) at 50% 50%)}
+[data-mov="1"] .junta{transform:translateX(calc((1 - var(--p))*var(--dx)))}
+[data-mov="1"] [data-w]{transition:opacity .5s}
+.avance{stroke-dasharray:calc(var(--pg,0)*100px) 100px}
+.aguja{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.tramo{transition:stroke .4s,stroke-width .5s cubic-bezier(.16,1,.3,1)}
+.bola{isolation:isolate}.bola::after{content:"";z-index:-1;position:absolute;left:2%;top:calc(50% - 4px);width:96%;height:7px;border-radius:4px;background:#F79321;transform:rotate(-16deg)}
+[data-mov="1"] .bola::after{transform:rotate(-16deg) scaleX(clamp(0,calc(var(--p)*2.4 - 1.2),1))}
+.paso{transition:stroke-dasharray 1.5s .3s cubic-bezier(.16,1,.3,1)}[data-mov="1"] [data-in]:not([data-on]) .paso{stroke-dasharray:0 101}
+summary{list-style:none}summary::-webkit-details-marker{display:none}summary .mas{transition:transform .5s cubic-bezier(.16,1,.3,1)}details[open] .mas{transform:rotate(135deg)}
+summary:focus-visible{outline:3px solid #2B2B2D;outline-offset:3px}
+@media (max-width:640px){.gr{display:none}}
+@media (max-width:1100px){[data-mov="1"] .junta{transform:none}}
+@media (prefers-reduced-motion:reduce){.giro,.orbita,.derecho,.sube,.abre{animation:none}*,*::before{transition:none!important}}
+</style>
+</helmet>
+<div ref="{{ raiz }}" data-mov="0" style="font-family: 'Outfit', Arial, sans-serif; color: #2B2B2D; background: #FFFFFF; overflow-x: clip; font-size: 19px; line-height: 1.5">
+
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: 12px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
+<a href="inicio.html" aria-label="Respaldo Fiscal de Negocios, inicio" style="display: block"><img src="/media/img/logo-rfn-gris.png" alt="Respaldo Fiscal de Negocios" style="display: block; width: 172px; height: auto"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; font-size: 17px">
+<a class="liga gr" href="inicio.html" style="text-decoration: none; padding: 11px 0">Inicio</a>
+<a class="liga gr" href="iva-7-resico.html" aria-current="page" style="text-decoration: none; padding: 11px 0; font-weight: 600">IVA al 7%</a>
+<a class="liga gr" href="ponte-al-dia-sat.html" style="text-decoration: none; padding: 11px 0">Ponte al día</a>
+<a class="liga" href="#agenda" style="text-decoration: none; padding: 11px 0; display: inline-flex; align-items: center; gap: 10px; font-weight: 600"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="4"><circle cx="12" cy="12" r="9" stroke="#E4E4E6"></circle><circle class="avance" cx="12" cy="12" r="9" pathLength="100" stroke="#F79321" transform="rotate(-90 12 12)"></circle></svg>Agenda</a>
+</nav>
+</div>
+</header>
+
+<section id="inicio" style="background: #F3F3F4">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4vw, 60px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 100px); display: flex; flex-wrap: wrap; gap: 44px 72px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<h1 class="sube" style="margin: 0; font-weight: 500; font-size: clamp(46px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance">¿Te conviene el IVA al 7%?</h1>
+<p class="sube" style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 500px; animation-delay: 0.12s">En 2027, si estás en RESICO, puedes elegir pagarle al SAT el 7% de lo que cobras, sin restar el IVA de tus gastos. Mueve los números.</p>
+<div class="sube" role="group" aria-label="Ejemplos" style="display: flex; flex-wrap: wrap; gap: 10px; animation-delay: 0.2s"><sc-for list="{{ ejemplos }}" as="j" hint-placeholder-count="3"><button type="button" class="bt" data-h="1" aria-pressed="{{ j.si }}" onClick="{{ j.usar }}" style="--f: #2B2B2D; font: inherit; font-size: 17px; font-weight: 500; min-height: 46px; padding: 0 20px; border-radius: 23px; border: 2px solid #2B2B2D; cursor: pointer; background: {{ j.fondo }}; color: {{ j.tinta }}">{{ j.texto }}</button></sc-for></div>
+<div class="sube" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px 32px; animation-delay: 0.28s">
+<div><label for="lcobro" style="font-weight: 500; font-size: 17px">Cobras al mes, sin IVA</label><input id="lcobro" type="text" inputmode="numeric" value="{{ cobroTxt }}" onChange="{{ ponCobro }}" style="display: block; font: inherit; font-weight: 500; font-size: 34px; letter-spacing: -0.02em; height: 56px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"><input type="range" aria-label="Ajustar lo que cobras al mes" min="0" max="1000000" step="5000" value="{{ cobro }}" onChange="{{ ponCobro }}" style="width: 100%; height: 36px; margin: 4px 0 0"></div>
+<div><label for="lgasto" style="font-weight: 500; font-size: 17px">Gastas al mes, sin IVA</label><input id="lgasto" type="text" inputmode="numeric" value="{{ gastoTxt }}" onChange="{{ ponGasto }}" style="display: block; font: inherit; font-weight: 500; font-size: 34px; letter-spacing: -0.02em; height: 56px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"><input type="range" aria-label="Ajustar tus gastos del mes" min="0" max="1000000" step="5000" value="{{ gasto }}" onChange="{{ ponGasto }}" style="width: 100%; height: 36px; margin: 4px 0 0"></div>
+</div>
+<div class="sube" style="animation-delay: 0.36s"><a class="bt" data-h="1" href="#agenda" style="--f: #2B2B2D; display: inline-flex; align-items: center; min-height: 62px; box-sizing: border-box; padding: 0 34px; border-radius: 31px; background: #F79321; color: #2B2B2D; font-weight: 600; font-size: 20px; text-decoration: none">Agenda tu asesoría sin costo</a></div>
+</div>
+<div class="abre" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: center">
+<div style="position: relative; width: 100%; max-width: 540px; aspect-ratio: 1">
+<svg aria-hidden="true" viewBox="0 0 560 560" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none"><circle cx="280" cy="280" r="254" stroke="#E1E1E4" stroke-width="40"></circle><circle cx="280" cy="280" r="202" stroke="#E1E1E4" stroke-width="40"></circle><circle class="anillo" cx="280" cy="280" r="254" pathLength="100" stroke="#2B2B2D" stroke-width="40" stroke-dasharray="{{ dashNormal }}" transform="rotate(-90 280 280)"></circle><circle class="anillo" cx="280" cy="280" r="202" pathLength="100" stroke="#F79321" stroke-width="40" stroke-dasharray="{{ dashSiete }}" transform="rotate(-90 280 280)"></circle></svg>
+<div aria-live="polite" style="position: absolute; inset: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px"><strong style="font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.04em">{{ difTxt }}</strong><span style="font-size: clamp(16px, 1.5vw, 20px); line-height: 1.3; max-width: 210px">{{ difNota }}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; font-size: 19px"><span style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #2B2B2D"></span>IVA normal <strong style="font-weight: 600">{{ normalTxt }}</strong></span><span style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #F79321"></span>Opción 7% <strong style="font-weight: 600">{{ sieteTxt }}</strong></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #55555A; text-align: center; max-width: 460px">Cuenta solo los gastos que llevan IVA. Estimación con tasa de 16% y sin retenciones: si tus clientes te retienen IVA, el resultado cambia: lo revisamos contigo.</p>
+</div>
+</div>
+</section>
+
+<div style="background: #F3F3F4"><section data-s="1.15" class="inunda" style="background: #F79321">
+<div data-frase="1" style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(88px, 12vw, 180px) clamp(20px, 4vw, 40px)">
+<p style="margin: 0; font-weight: 500; font-size: clamp(34px, 5.2vw, 74px); line-height: 1.1; letter-spacing: -0.03em; max-width: 1120px"><span data-w="1">¿Te dijeron que no hay estrategia para el IVA? </span><span data-w="1">Ahora ya la hay. </span><span data-w="1">A muchas empresas de servicios </span><span data-w="1">y de software les puede convenir. </span><span data-w="1" style="white-space: nowrap">A otras, no.</span><span data-w="1" style="display: table; color: #FFFFFF; background: #2B2B2D; padding: 0.06em 0.3em 0.12em; margin-top: 0.35em; border-radius: 0.7em">Primero haz cuentas.</span></p>
+</div>
+</section></div>
+
+<section data-vio="1" style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 44px 72px; align-items: center">
+<div data-in="1" style="flex: 1 1 560px; min-width: 0; position: relative">
+<svg role="img" aria-label="Medidor: con gastos con IVA menores a 56% de lo que cobras puede convenir el 7%; con más, suele convenir el IVA normal" viewBox="0 0 640 372" style="display: block; width: 100%; height: auto" fill="none"><path d="M60 330A260 260 0 0 1 580 330" pathLength="100" stroke="#2B2B2D" stroke-width="58"></path><path d="M60 330A260 260 0 0 1 580 330" pathLength="100" stroke="#F79321" stroke-width="58" stroke-dasharray="56.25 100"></path><g class="aguja" style="transform-origin: 320px 330px; transform: {{ giroAguja }}"><path d="M320 330H122" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"></path><path d="M320 330H122" stroke="#2B2B2D" stroke-width="8" stroke-linecap="round"></path></g><circle cx="320" cy="330" r="22" fill="#2B2B2D"></circle></svg>
+<div style="display: flex; justify-content: space-between; gap: 20px; font-size: 19px; font-weight: 500; line-height: 1.3; margin-top: 6px"><span style="max-width: 215px">Puede convenirte el 7%</span><span style="max-width: 215px; text-align: right">Suele convenir el IVA normal</span></div>
+</div>
+<div data-in="1" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">El equilibrio está en 56%.</h2>
+<p style="margin: 0; font-size: 20px; color: #55555A">Con el 7% ya no restas el IVA de tus compras. Si tus gastos con IVA pasan de 56% de lo que cobras, deja de convenir.</p>
+<p aria-live="polite" style="margin: 0; font-size: 22px; font-weight: 500">En tu cálculo van en <span style="background: #F79321; border-radius: 0.5em; padding: 0 0.35em">{{ ratioTxt }}</span></p>
+</div>
+</section>
+
+<section style="background: #F3F3F4">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px)">
+<h2 data-in="1" style="margin: 0 0 40px; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em">Antes de elegir</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="carta" style="position: sticky; top: 96px; box-sizing: border-box; min-height: 290px; border-radius: 36px; background: #FFFFFF; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 16px 60px; align-items: flex-start"><h3 style="margin: 0; flex: 1 1 380px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em">A tu cliente le cobras igual</h3><p style="margin: 0; flex: 1 1 340px; font-size: 21px; line-height: 1.45">Tus facturas siguen llevando el IVA normal. Lo que cambia es cómo calculas lo que le pagas al SAT.</p></div>
+<div class="carta" style="position: sticky; top: 116px; box-sizing: border-box; min-height: 290px; border-radius: 36px; background: #D9D9DC; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 16px 60px; align-items: flex-start"><h3 style="margin: 0; flex: 1 1 380px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em">Es solo para RESICO</h3><p style="margin: 0; flex: 1 1 340px; font-size: 21px; line-height: 1.45">Personas físicas con ingresos de hasta $5 millones al año y personas morales de hasta $50 millones. No depende de tu giro.</p></div>
+<div class="carta" style="position: sticky; top: 136px; box-sizing: border-box; min-height: 290px; border-radius: 36px; background: #F79321; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 16px 60px; align-items: flex-start"><h3 style="margin: 0; flex: 1 1 380px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em">Tienes 30 días para avisar</h3><p style="margin: 0; flex: 1 1 340px; font-size: 21px; line-height: 1.45">El aviso al SAT se presenta dentro de los 30 días siguientes a tu primer cobro del año.</p></div>
+<div class="carta" style="position: sticky; top: 156px; box-sizing: border-box; min-height: 290px; border-radius: 36px; background: #2B2B2D; color: #FFFFFF; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 16px 60px; align-items: flex-start"><h3 style="margin: 0; flex: 1 1 380px; font-weight: 500; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em">Te quedas todo el año</h3><p style="margin: 0; flex: 1 1 340px; font-size: 21px; line-height: 1.45">Una vez que eliges, la opción aplica durante todo 2027. Por eso conviene revisar los números antes.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 28px 72px">
+<h2 data-in="1" style="margin: 0; flex: 1 1 300px; font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em">Preguntas frecuentes</h2>
+<div data-in="1" style="flex: 1.8 1 480px; min-width: 0; border-top: 2px solid #2B2B2D">
+<details open style="border-bottom: 1px solid #C9C9CC"><summary style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 500; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em">¿El IVA baja de 16% a 7%?<svg class="mas" aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" style="flex: 0 0 auto" fill="none" stroke-width="3"><circle cx="19" cy="19" r="17" stroke="#F79321"></circle><path d="M19 11v16M11 19h16" stroke="#2B2B2D"></path></svg></summary><p style="margin: 0; padding: 0 58px 24px 0; font-size: 19px; color: #55555A">No. A tu cliente le sigues cobrando el IVA normal. El 7% es una forma opcional de calcular lo que pagas al SAT si estás en RESICO.</p></details>
+<details style="border-bottom: 1px solid #C9C9CC"><summary style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 500; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em">¿Qué pasa con el IVA de mis gastos?<svg class="mas" aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" style="flex: 0 0 auto" fill="none" stroke-width="3"><circle cx="19" cy="19" r="17" stroke="#F79321"></circle><path d="M19 11v16M11 19h16" stroke="#2B2B2D"></path></svg></summary><p style="margin: 0; padding: 0 58px 24px 0; font-size: 19px; color: #55555A">Con esta opción no lo puedes restar. Si compras mucho con IVA, lo más probable es que te convenga seguir como estás.</p></details>
+<details style="border-bottom: 1px solid #C9C9CC"><summary style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 500; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em">¿Puedo cambiarme a medio año?<svg class="mas" aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" style="flex: 0 0 auto" fill="none" stroke-width="3"><circle cx="19" cy="19" r="17" stroke="#F79321"></circle><path d="M19 11v16M11 19h16" stroke="#2B2B2D"></path></svg></summary><p style="margin: 0; padding: 0 58px 24px 0; font-size: 19px; color: #55555A">No. La opción se toma por todo el año.</p></details>
+<details style="border-bottom: 1px solid #C9C9CC"><summary style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-weight: 500; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.01em">¿La asesoría tiene costo?<svg class="mas" aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" style="flex: 0 0 auto" fill="none" stroke-width="3"><circle cx="19" cy="19" r="17" stroke="#F79321"></circle><path d="M19 11v16M11 19h16" stroke="#2B2B2D"></path></svg></summary><p style="margin: 0; padding: 0 58px 24px 0; font-size: 19px; color: #55555A">No. Hacemos las cuentas contigo y después tú decides.</p></details>
+</div>
+</section>
+
+<section id="agenda" data-s="1.1" class="inunda" style="--cx: 50%; background: #F79321; position: relative; overflow: hidden; scroll-margin-top: 60px">
+<svg aria-hidden="true" viewBox="0 0 1000 1000" style="position: absolute; left: -34%; bottom: -135%; width: 74%; height: auto; overflow: visible" fill="none" stroke-width="16"><circle cx="500" cy="500" r="490" stroke="#FBAF5C"></circle><circle cx="500" cy="500" r="400" stroke="#FBAF5C"></circle><circle cx="500" cy="500" r="310" stroke="#FBAF5C"></circle><g class="giro"><circle cx="500" cy="500" r="490" stroke="#FFFFFF" pathLength="100" stroke-dasharray="16 84"></circle></g><g class="giro b"><circle cx="500" cy="500" r="400" stroke="#2B2B2D" pathLength="100" stroke-dasharray="10 90"></circle></g></svg>
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 130px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 80px; position: relative">
+<div style="flex: 1 1 460px; min-width: 0"><h2 style="margin: 0 0 20px; font-weight: 500; font-size: clamp(42px, 5.6vw, 78px); text-wrap: balance; line-height: 0.96; letter-spacing: -0.045em">Hacemos cuentas y luego decides.</h2><p style="margin: 0; font-size: 24px; line-height: 1.35">La asesoría no tiene costo.</p></div>
+<div style="flex: 1 1 420px; min-width: 0">
+<sc-if value="{{ pendiente }}" hint-placeholder-val="{{ true }}"><form onSubmit="{{ enviar }}" style="display: flex; flex-direction: column; gap: 22px; background: #FFFFFF; border-radius: 28px; padding: clamp(24px, 3vw, 40px)">
+<label style="font-weight: 500; font-size: 17px">Nombre<input type="text" name="nombre" autocomplete="name" required style="display: block; font: inherit; font-weight: 400; font-size: 22px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"></label>
+<label style="font-weight: 500; font-size: 17px">Teléfono<input type="tel" name="telefono" autocomplete="tel" required style="display: block; font: inherit; font-weight: 400; font-size: 22px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: transparent; color: #2B2B2D"></label>
+<label style="font-weight: 500; font-size: 17px">¿Qué quieres revisar?<select name="motivo" style="display: block; font: inherit; font-weight: 400; font-size: 20px; height: 50px; box-sizing: border-box; width: 100%; padding: 0; border: 0; border-bottom: 2px solid #2B2B2D; border-radius: 0; background: #FFFFFF; color: #2B2B2D"><option>Si me conviene el IVA al 7%</option><option>Un despacho que me respalde</option><option>Ponerme al día con el SAT</option></select></label>
+<button type="submit" class="bt" data-h="1" style="--f: #F79321; --t: #2B2B2D; font: inherit; font-weight: 600; font-size: 20px; min-height: 62px; border: 0; border-radius: 31px; background: #2B2B2D; color: #FFFFFF; cursor: pointer">Agenda tu asesoría sin costo</button>
+<p style="margin: 0; font-size: 15px; color: #55555A">Usamos tus datos solo para contactarte. <a href="#agenda">Aviso de privacidad</a></p>
+</form></sc-if>
+<sc-if value="{{ enviado }}" hint-placeholder-val="{{ false }}"><div role="status" class="abre" style="background: #FFFFFF; border-radius: 28px; padding: 48px 40px"><p style="margin: 0 0 10px; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -0.03em">Recibimos tus datos.</p><p style="margin: 0; font-size: 20px">Te llamamos para agendar.</p></div></sc-if>
+</div>
+</div>
+</section>
+
+<footer style="background: #2B2B2D; color: #FFFFFF; position: relative">
+<div style="max-width: 1296px; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; font-size: 17px"><img src="/media/img/logo-rfn-blanco.png" alt="Respaldo Fiscal de Negocios" style="width: 210px; height: auto; display: block"><span><a class="liga" href="tel:+528177708414" style="color: #FFFFFF; text-decoration: none; display: inline-block; padding: 10px 0; margin-right: 26px">(81) 7770 8414</a><a class="liga" href="mailto:info@rfn.mx" style="color: #FFFFFF; text-decoration: none; display: inline-block; padding: 10px 0">info@rfn.mx</a></span><span style="flex: 1 1 100%; font-size: 15px; color: #C9C9CC">Despacho contable y fiscal en Monterrey. La información de este sitio es general y no sustituye una asesoría.</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":5410}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cobro: 200000, gasto: 60000, ver: 8400, vio: false, enviado: false };
+    this.raiz = (el) => { this.el = el; };
+  }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.pide = () => { if (!this.cuadro) this.cuadro = requestAnimationFrame(() => { this.cuadro = 0; this.mide(); }); };
+    this.puntero = (e) => {
+      if (!this.el) return;
+      const t = e.target.closest && e.target.closest('[data-h]');
+      if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }
+      if (this.mq.matches || e.pointerType === 'touch') return;
+      const x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+      this.el.querySelectorAll('[data-par]').forEach((n) => { const k = Number(n.dataset.par); n.style.transition = 'transform 0.8s cubic-bezier(.16,1,.3,1)'; n.style.transform = 'translate(' + x * k + 'px,' + y * k + 'px)'; });
+    };
+    window.addEventListener('scroll', this.pide, { capture: true, passive: true });
+    window.addEventListener('resize', this.pide);
+    this.mq.addEventListener('change', this.pide);
+    this.el && this.el.addEventListener('pointermove', this.puntero);
+    this.mide();
+    this.espera = setTimeout(this.pide, 600);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.pide, { capture: true });
+    window.removeEventListener('resize', this.pide);
+    this.mq.removeEventListener('change', this.pide);
+    this.el && this.el.removeEventListener('pointermove', this.puntero);
+    clearTimeout(this.espera); cancelAnimationFrame(this.cuadro); cancelAnimationFrame(this.cuenta);
+  }
+  mide() {
+    const r = this.el; if (!r) return;
+    const vh = window.innerHeight, caja = r.getBoundingClientRect();
+    const mov = !this.mq.matches && caja.height > vh * 1.4;
+    r.setAttribute('data-mov', mov ? '1' : '0');
+    const lim = (n) => Math.min(1, Math.max(0, n));
+    r.style.setProperty('--pg', mov ? lim(-caja.top / (caja.height - vh)) : 0);
+    r.querySelectorAll('[data-s]').forEach((n) => {
+      const p = mov ? lim((vh - n.getBoundingClientRect().top) / (vh * Number(n.dataset.s))) : 1;
+      n.style.setProperty('--p', p);
+    });
+    r.querySelectorAll('[data-in]').forEach((n) => { if (n.getBoundingClientRect().top < vh * 0.88) n.setAttribute('data-on', '1'); });
+    const f = r.querySelector('[data-frase]');
+    if (f) {
+      const p = (vh * 0.72 - f.getBoundingClientRect().top) / (vh * 0.62), w = f.querySelectorAll('[data-w]');
+      w.forEach((n, i) => { n.style.opacity = !mov || p * w.length > i ? 1 : 0.18; });
+    }
+    const v = r.querySelector('[data-vio]');
+    if (v && !this.state.vio && (!mov || v.getBoundingClientRect().top < vh * 0.6)) this.setState({ vio: true });
+  }
+  cambia(cobro, gasto) {
+    this.setState({ cobro, gasto });
+    const meta = Math.abs(0.16 * (cobro - gasto) - 0.07 * cobro), desde = this.state.ver, t0 = performance.now();
+    cancelAnimationFrame(this.cuenta);
+    if (this.mq && this.mq.matches) { this.setState({ ver: meta }); return; }
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / 600), s = 1 - Math.pow(1 - k, 3);
+      this.setState({ ver: desde + (meta - desde) * s });
+      if (k < 1) this.cuenta = requestAnimationFrame(paso);
+    };
+    this.cuenta = requestAnimationFrame(paso);
+  }
+  renderVals() {
+    const { cobro, gasto, ver, vio } = this.state;
+    const num = (e) => Math.min(Number(String(e.target.value).replace(/[^0-9]/g, '')) || 0, 5000000);
+    const pesos = (n) => '$' + Math.round(n).toLocaleString('es-MX');
+    const saldo = 0.16 * (cobro - gasto), normal = Math.max(saldo, 0), siete = 0.07 * cobro;
+    const tope = Math.max(normal, siete, 1), dif = saldo - siete, ratio = cobro > 0 ? gasto / cobro : 0;
+    return {
+      raiz: this.raiz, cobro, gasto, cobroTxt: pesos(cobro), gastoTxt: pesos(gasto),
+      ponCobro: (e) => this.cambia(num(e), gasto), ponGasto: (e) => this.cambia(cobro, num(e)),
+      normalTxt: saldo < 0 ? pesos(-saldo) + ' a favor' : pesos(normal), sieteTxt: pesos(siete),
+      dashNormal: (normal / tope) * 100.6 + ' 101', dashSiete: (siete / tope) * 100.6 + ' 101',
+      difTxt: pesos(ver),
+      difNota: cobro === 0 ? 'Escribe cuánto cobras' : Math.abs(dif) < 1 ? 'Pagarías lo mismo con las dos' : dif > 0 ? 'menos al mes con la opción del 7%' : 'más al mes con el 7%. Te conviene el IVA normal',
+      giroAguja: 'rotate(' + (vio ? Math.min(ratio, 1) * 180 : 0) + 'deg)', ratioTxt: Math.round(ratio * 100) + '%',
+      ejemplos: [['Pocas compras', 200000, 40000], ['Punto de equilibrio', 200000, 112500], ['Muchas compras', 200000, 160000]].map(([texto, c, g]) => {
+        const si = c === cobro && g === gasto;
+        return { texto, si, fondo: si ? '#2B2B2D' : 'transparent', tinta: si ? '#FFFFFF' : '#2B2B2D', usar: () => this.cambia(c, g) };
+      }),
+      enviar: (e) => { e.preventDefault(); this.setState({ enviado: true }); },
+      enviado: this.state.enviado, pendiente: !this.state.enviado
+    };
+  }
+}
+</script>
+</body>
+</html>

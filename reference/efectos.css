@@ -1,0 +1,109 @@
+/* RFN Landing 2027 · efectos de firma del prototipo aprobado.
+   Variables que escribe el script:
+   --p   avance 0..1 de la sección: (altoVentana - top) / (altoVentana * k)
+         k = 1.15 inundación, 1.1 contacto, 0.8 círculos de servicio, 0.9 foto, 0.85 tachado
+   --pg  avance 0..1 de la página completa
+   --mx, --my  posición del cursor dentro del elemento [data-h]
+   data-mov="1" en la raíz: solo cuando hay scroll, el script corre y no hay movimiento reducido
+   data-on en [data-in]: al cruzar 88% del alto de la ventana */
+
+:root {
+  --color-bg: #FFFFFF; --color-surface: #F3F3F4;
+  --color-primary: #F79321; --color-on-primary: #2B2B2D;
+  --color-text: #2B2B2D; --color-text-muted: #55555A; --color-border: #C9C9CC;
+  --color-ink: #2B2B2D; --color-on-ink: #FFFFFF; --color-on-ink-muted: #D6D6D9;
+  --color-primary-on-ink: #F9A84C; --color-primary-soft: #FBAF5C;
+  --color-heading-soft: #77777B; --color-ring: #E4E4E6; --color-ring-hero: #ECECEE;
+  --color-ring-surface: #E1E1E4; --color-ring-ink: #4A4A4E; --color-card-gray: #D9D9DC;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* 1. Relleno desde el cursor. --f color de relleno, --t texto en hover, --z escala final
+      botones z 60, círculos z 46, filas z 110 a 140 */
+[data-h] { position: relative; overflow: hidden; isolation: isolate; }
+[data-h]::before {
+  content: ""; position: absolute; z-index: -1;
+  left: var(--mx, 50%); top: var(--my, 50%);
+  width: 20px; height: 20px; margin: -10px; border-radius: 50%;
+  background: var(--f, var(--color-primary));
+  transform: scale(0); transition: transform .7s var(--ease);
+}
+[data-h]:hover::before, [data-h]:focus-visible::before { transform: scale(var(--z, 60)); }
+.bt { transition: color .3s; }
+.bt:hover, .bt:focus-visible { color: var(--t, #FFFFFF); }
+
+/* 2. Inundación circular. --cx: 72% inicio e IVA, 30% Ponte al día, 28% radar, 50% contacto */
+[data-mov="1"] .inunda { clip-path: circle(calc(3% + var(--p) * 150%) at var(--cx, 72%) 0%); }
+
+/* 3. Frase que se enciende. El script pone opacity 0.18 o 1 por fragmento:
+      avance = (altoVentana * 0.72 - top) / (altoVentana * 0.62); encendido si avance * n > i */
+[data-mov="1"] [data-w] { transition: opacity .5s; }
+
+/* 4. Anillos en giro y etiquetas en órbita */
+.giro { transform-origin: center; animation: giro 26s linear infinite; }
+.giro.b { animation-duration: 38s; animation-direction: reverse; }
+.giro.c { animation-duration: 18s; }
+.orbita { animation: giro 80s linear infinite; }
+.derecho { animation: giro 80s linear infinite reverse; }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* Entrada del hero. Retrasos de 0, .12, .2, .28 y .36s */
+.sube { animation: sube 1s var(--ease) backwards; }
+.abre { animation: abre 1.4s var(--ease) backwards; }
+@keyframes sube { from { transform: translateY(60px); opacity: 0; } }
+@keyframes abre { from { transform: scale(.7); opacity: 0; } }
+
+/* 5 y 7. Anillos de calculadora y radar. Los círculos usan pathLength */
+.anillo, .mano { transition: stroke-dasharray .8s var(--ease), transform .8s var(--ease); }
+/* 6. Aguja: rotate(proporción * 180deg), origen en el centro del medidor */
+.aguja { transition: transform 1.2s var(--ease); }
+.det { display: grid; transition: grid-template-rows .5s var(--ease); } /* 0fr a 1fr */
+
+/* 8. Círculos de servicio. --dx: 340px el primero, -340px el tercero */
+[data-mov="1"] .junta { transform: translateX(calc((1 - var(--p)) * var(--dx))); }
+@media (max-width: 1100px) { [data-mov="1"] .junta { transform: none; } }
+.circ { transition: border-color .4s; }
+.circ:hover { border-color: var(--color-primary); }
+
+/* 9. Foto que se abre */
+[data-mov="1"] .lente { clip-path: circle(calc(14% + var(--p) * 60%) at 50% 50%); }
+.foto { filter: grayscale(1); transition: filter .8s, transform 1.2s var(--ease); }
+.foto:hover { filter: grayscale(0); transform: scale(1.05); }
+
+/* 10. Tarjetas apiladas: top 96, 116, 136 y 156px */
+.carta { position: sticky; }
+
+/* 11. Anillo de señales: ancho 26 apagado, 54 encendido */
+.tramo { transition: stroke .4s, stroke-width .5s var(--ease); }
+
+/* 12. Tachado por detrás del texto */
+.bola { position: relative; isolation: isolate; }
+.bola::after {
+  content: ""; z-index: -1; position: absolute; left: 2%; top: calc(50% - 4px);
+  width: 96%; height: 7px; border-radius: 4px;
+  background: var(--color-primary); transform: rotate(-16deg);
+}
+[data-mov="1"] .bola::after { transform: rotate(-16deg) scaleX(clamp(0, calc(var(--p) * 2.4 - 1.2), 1)); }
+
+/* 13. Pasos */
+.paso { transition: stroke-dasharray 1.5s .3s var(--ease); }
+[data-mov="1"] [data-in]:not([data-on]) .paso { stroke-dasharray: 0 101; }
+
+/* 14. Avance de lectura en el menú */
+.avance { stroke-dasharray: calc(var(--pg, 0) * 100px) 100px; }
+
+/* Filas, enlaces y entrada de bloques */
+.fila .fl, .fila .tx { transition: transform .5s var(--ease); }
+.fila:hover .fl { transform: translateX(10px) rotate(-45deg); }
+.fila:hover .tx { transform: translateX(18px); }
+.liga { background: linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / 0 3px no-repeat; transition: background-size .4s; }
+.liga:hover { background-size: 100% 3px; }
+[data-mov="1"] [data-in] { opacity: 0; transform: translateY(48px); transition: opacity .9s, transform .9s var(--ease); }
+[data-mov="1"] [data-in][data-on] { opacity: 1; transform: none; }
+summary .mas { transition: transform .5s var(--ease); }
+details[open] .mas { transform: rotate(135deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .giro, .orbita, .derecho, .sube, .abre { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
